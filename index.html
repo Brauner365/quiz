@@ -232,7 +232,7 @@ function render(mine){
   const head=`<header><span>${av(mine.av)} ${esc(mine.name)}</span><span class="status"></span><span class="d" style="font-size:24px">${fmt(mine.score)}</span></header>`;
   const P=S.phase, T=q?theme(S.rn):"t0", was=document.body.className;
   document.body.className=P==="question"?T:P==="reveal"?(S.rev.voided?T:mine.ok?"good":"bad"):P==="round"?theme(S.round.n)+" enter":"t0";
-  if(P==="lobby") app.innerHTML=head+`<div class="mid"><div class="hero">${av(mine.av)}</div><h1>You're in</h1><p class="lead">Keep this open next to Teams. The quizmaster will start when everyone's here.</p><p class="lead">Answer fast for more points. You get one joker, which doubles your points on any question you like.</p></div>`;
+  if(P==="lobby") app.innerHTML=head+`<div class="mid"><div class="hero">${av(mine.av)}</div><h1>You're in</h1><p class="lead">Keep this open next to Teams. The quizmaster will start when everyone's here.</p><p class="lead">You get one joker, which doubles your points on any question you like.</p></div>`;
   else if(P==="round") app.innerHTML=head+`<div class="mid">${panel(`<p class="meta">Round ${S.round.n} of ${S.round.of}</p><h1>${esc(S.round.name)}</h1>`)}</div>`;
   else if(P==="question"){
     const closed=cur.deadline<Date.now(), locked=cur.pick!=null||closed;
